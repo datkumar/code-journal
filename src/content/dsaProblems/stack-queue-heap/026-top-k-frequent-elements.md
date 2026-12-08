@@ -1,7 +1,7 @@
 ---
 title: Top K frequent elements
 ds: [array, heap]
-techniques: [hashing, sorting]
+techniques: [hashing, heap, sorting]
 level: 2
 links: [https://leetcode.com/problems/top-k-frequent-elements]
 ---
@@ -10,9 +10,7 @@ links: [https://leetcode.com/problems/top-k-frequent-elements]
 
 Given an integer array `nums[]` and an integer `k`, return the `k` **most frequent** elements. You may return the answer in **any order**.
 
-## Solutions
-
-### 1. Hashing + Sorting
+## Hashing + Sorting
 
 ```txt
 Construct frequency map of numbers in input.
@@ -29,7 +27,7 @@ Return "number" part of the first "k" pairs as answer.
 | Time   | $ O(n \cdot logn ) $ ... Sorting |
 | Space  | $ O(n) $ ... Frequency map       |
 
-### 2. Hashing + Heap
+## Hashing + Heap
 
 As **"Top K"** frequent elements asked, we should think of **heap**
 
@@ -94,9 +92,9 @@ vector<int> topKFrequent (vector<int> &nums, int k) {
 
 </details>
 
-### 3. Hashing + Buckets
+## Hashing + Buckets
 
-The frequency count of any number in the input can range between: $ 0 \text{ to } n $
+The frequency count of any number in the input can range between: $0 \text{ to } n$
 
 > We can create $ n $ **buckets** where each bucket represents elements having that count. The **index** of the bucket will be the frequency count of it's elements
 
