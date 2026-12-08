@@ -3,7 +3,7 @@ title: ACID properties of RDBMS Transaction
 tags: [dbms]
 ---
 
-<!-- TODO: Write about ACID props -->
+<!--  Write about ACID props -->
 
 - Atomicity
 - Consistency

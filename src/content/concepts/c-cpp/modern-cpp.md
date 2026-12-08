@@ -222,3 +222,11 @@ Resource destroyed
 Weak ptr expired after scope? Yes
 ==== WEAK POINTER BLOCK END ====
 ```
+
+---
+
+Some useful blogposts about C++ features used in Competitive Programming:
+
+- [C++17, competitive programming edition - Igorjan94](https://codeforces.com/blog/entry/57729)
+- [C++14 from the point of view of a competitive programmer - Noureldin](https://codeforces.com/blog/entry/16262)
+- [C++ Tricks - HosseinYousefi](https://codeforces.com/blog/entry/15643)

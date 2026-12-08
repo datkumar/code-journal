@@ -1,10 +1,13 @@
 ---
-title: Merge Two Sorted Arrays in O(1) Space
+title: Merge Two Sorted arrays without Extra Space
 ds: [array]
 techniques: [sorting]
 level: 2
 links:
-  [https://www.geeksforgeeks.org/problems/merge-two-sorted-arrays-1587115620/1]
+  [
+    https://www.geeksforgeeks.org/problems/merge-two-sorted-arrays-1587115620/1,
+    https://leetcode.com/problems/merge-sorted-array/,
+  ]
 ---
 
 **Contents**:
@@ -16,6 +19,7 @@ links:
 - [Gap method](#gap-method)
   - [Procedure for Gap method](#procedure-for-gap-method)
   - [Time Complexity for Gap method](#time-complexity-for-gap-method)
+- [Variant: Merge two arrays into first](#variant-merge-two-arrays-into-first)
 
 ## Problem Statement
 
@@ -39,7 +43,7 @@ Explanation: After merging two sorted arrays we get [0, 1, 2, 3].
 
 If we _were_ using **extra space**, the problem would become an easy one where we would use the same procedure as we did in [Merge Sort](/code-journal/dsa/dsa/sorting-searching/04-merge-sort) where we create a new array of size equal to the combined size of both arrays and then one-by-one start inserting elements into it.
 
-This method uses $O(n+m)$ space even though it takes just $O(n+m)$ time. However, we are **violating the conditions** saying we were not allowed to use any extra space and must do it in $O(1)$ space
+This method uses $O(n+m)$ extra space even though it takes just $O(n+m)$ time. However, we are **violating the conditions** saying we were not allowed to use any extra space and must do it in $O(1)$ space
 
 ```cpp title="Merging via Extra Space"
 void merge (int arr[], int brr[], const int n, const int m) {
@@ -121,7 +125,7 @@ Pass 3: arr = [1, 2, 8, 9],     brr = [3, 4, 6, 7]
         arr = [1, 2, 3, 9],     brr = [8, 4, 6, 7]      sort brr[] to restore ordering
         arr = [1, 2, 3, 9],     brr = [4, 6, 7, 8]      then move L ahead
 Pass 4: arr = [1, 2, 3, 9],     brr = [4, 6, 7, 8]
-                     L                 R
+                        L              R
 ```
 
 We do this process for each of the $n$ elements of `arr` over which `L` iterates. In worst-case, for each such element at `L`, we would have swap it with element at `R` and then sort `brr[]` in $O(m)$ time to restore ordering. Thus, the time taken would become $O(n \cdot m)$
@@ -154,7 +158,7 @@ Then, at each step:
 
 Once the loop ends, `arr[]` contains the right `n` elements and `brr[]` contains the right `m` elements, **but neither array is sorted internally**. So we sort `arr[]` and `brr[]` individually to get final sorted result as answer
 
-Consider below example where `arr = [1, 4, 8, 10]` with `n = 4` and `brr = [2, 3, 9]` with `m = 4`:
+Consider below example where `arr = [1, 4, 8, 10]` with `n = 4` and `brr = [2, 3, 9]` with `m = 3`:
 
 ```txt title="Dry-run of example"
 Pass 1: arr = [1, 4, 8, 10],    brr = [2, 3, 9]
@@ -187,7 +191,7 @@ void merge (int arr[], int brr[], const int n, const int m) {
 }
 ```
 
-The loop would keep going and swapping till in worst case one array's index has been exhausted and reached beyond bounds i.e. till $O(min(m,n))$. Assuming an efficient sorting algorithm like [Quick Sort](/code-journal/dsa/dsa/sorting-searching/05-quick-sort) that doesn't use any extra memory (ignoring $logn$ the call stack space), sorting each of the $n$ and $m$ elements of `arr[]` and `brr[]` independently would take $O(nlogn)$ and $O(mlogm)$ time respectively
+The loop would keep going and swapping till in worst case one array's index has been exhausted and reached beyond bounds i.e. till $O(min(m,n))$. Assuming an efficient sorting algorithm like `std::sort` or [Quick Sort](/code-journal/dsa/dsa/sorting-searching/05-quick-sort) that doesn't use any extra memory (ignoring $logn$ the call stack space), sorting each of the $n$ and $m$ elements of `arr[]` and `brr[]` independently would take $O(nlogn)$ and $O(mlogm)$ time respectively
 
 **Total Time**: $= O \Bigl( min(n,m) \Bigr) + O(n \cdot logn) + O(m \cdot logm) \implies O(n \cdot logn + m \cdot logm) $
 
@@ -340,3 +344,67 @@ Multiplying the two gives us the worst-case time complexity as:
 | ------ | ------------------------------------- |
 | Time   | $O(N \cdot logN)$ , where $N = (n+m)$ |
 | Space  | $O(1)$                                |
+
+---
+
+## Variant: Merge two arrays into first
+
+A simpler variant problem is to [merge two sorted arrays into the first array](https://leetcode.com/problems/merge-sorted-array/) where the first array has just enough extra space to accommodate all elements of the second array. The extra space contains all elements as `0` to mark as empty space
+
+```txt title="Examples"
+Input: arr[] = [1,2,3,0,0,0], m = 3, brr[] = [2,5,6], n = 3
+Output: [1,2,2,3,5,6]
+Explanation: The arrays we are merging are [1,2,3] and [2,5,6].
+The result of the merge is [1,2,2,3,5,6] with the underlined elements coming from arr[].
+
+Input: arr[] = [1], m = 1, brr[] = [], n = 0
+Output: [1]
+Explanation: The arrays we are merging are [1] and [].
+The result of the merge is [1].
+
+Input: arr[] = [0], m = 0, brr[] = [1], n = 1
+Output: [1]
+Explanation: The arrays we are merging are [] and [1].
+The result of the merge is [1].
+Note that because m = 0, there are no elements in arr[]. The 0 is only there to ensure the merge result can fit in arr[].
+```
+
+We maintain 3 pointers `i`, `j`, `k` starting as:
+
+- `i` at the end of first array's _filled_ elements i.e index `m-1`
+- `j` at end of second array's elements i.e index `n-1`
+- `k` at end of empty space in first array i.e index `m+n-1`
+
+At each step, we will pick an element at either `i` or `j`, whichever points to a greater value, and then place it at index pointed by `k`. Then move `k` and the one we picked (`i` or `j`) back one step.
+
+We start filling `arr[]` from the back starting from greatest to smallest elements. We stop the picking when any of the index pointers `i` or `j` goes below zero, i.e. either `arr[]` or `brr[]` is exhausted. Then copy the remaining un-exhausted array's elements back into remaining places for `k`. If `j` gets exhausted first, we can directly exit as there wouldn't be any need to copy the remaining un-exhausted `arr[]` elements back into `arr[]` as they would already be in their correct sorted positions.
+
+![Merge two sorted arrays into first](/code-journal/diagrams/merge-sorted-arrays.svg)
+
+```cpp title="Merge two sorted arrays into first"
+void merge (vector<int> &arr, int m, vector<int> &brr, int n) {
+    int i = (m - 1), j = (n - 1);
+    int k = (m + n) - 1;
+    while (i >= 0 && j >= 0) {
+        if (brr[j] >= arr[i]) {  // Pick brr[j] into arr[k]
+            arr[k] = brr[j];
+            k--, j--;
+        } else {  // Pick arr[i] into arr[k]
+            arr[k] = arr[i];
+            k--, i--;
+        }
+    }
+    // One array is exhausted. Copy remaining elements of other array into remaining places
+    // Do nothing if "j" goes below zero first i.e brr[] exhausted (rest in arr[] are in correct place)
+    // However, if "i" goes below zero first i.e arr[] exhausted, copy remaining elements of brr[] into arr[]
+    while (j >= 0) {
+        arr[k] = brr[j];
+        k--, j--;
+    }
+}
+```
+
+| Metric | Complexity |
+| ------ | ---------- |
+| Time   | $O(m+n)$   |
+| Space  | $O(1)$     |

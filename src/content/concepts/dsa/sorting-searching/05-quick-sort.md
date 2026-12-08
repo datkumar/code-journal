@@ -254,7 +254,7 @@ if (arr[j].val < pivot ||
 
 **Many duplicate values** are a classic hidden trap in standard two-way quick-sort. If an array has lots of duplicates (or all identical elements) and partitions don't isolate equal keys, recursion can still degrade toward $O(n^2)$ comparisons/swaps instead of staying near $\Theta(n \cdot logn)$.
 
-- **Avoiding $O(n^2)$ on sorted inputs**: Picking a random element, using **median-of-three** (median of first, middle, and last elements), or shuffling first makes worst-case triggers rare in practice.
+- **Avoiding $O(n^2)$ unbalanced partitioning**: Picking a random element as pivot, using **median-of-three** (median of first, middle, and last elements), or shuffling before partitioning makes worst-case triggers rare in practice.
 - **3-way partitioning (Dutch National Flag)**: Helpful when arrays contain many duplicate keys, grouping `< pivot`, `== pivot`, and `> pivot` together.
 - **Hoare vs Lomuto partitioning**: Lomuto partition scheme is easy to read and always places chosen pivot at its sorted position, while Hoare's two-pointer scheme is a bit unintuitive but typically performs fewer swaps on average.
 - **Hybridization & Introsort**: Standard library implementations like C++ STL's `std::sort` rarely use pure quick-sort alone:
@@ -287,8 +287,8 @@ QuickSelect(arr[], k) {
     Keep going until working subarray is not empty:
         Pick pivot and partition current subarray around it -> gives 'p' partition index
         if targetIdx EQUALS p: k-th largest FOUND so EXIT
-        if targetIdx < p: partition over the the left part i.e. [low...p-1]
-        if targetIdx > p: partition over the the right part i.e. [p+1...high]
+        if targetIdx < p: partition over the left part i.e. [low...p-1]
+        if targetIdx > p: partition over the right part i.e. [p+1...high]
 }
 ```
 

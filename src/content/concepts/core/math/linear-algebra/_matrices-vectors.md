@@ -1,8 +1,8 @@
 ---
 title: Matrices and Vectors
-tags: [math, linear-alebgra]
+tags: [math, linear-algebra]
 ---
 
-<!-- TODO: Matrices: Dimensions, Product, Transpose, Inverse  -->
+<!--  Matrices: Dimensions, Product, Transpose, Inverse  -->
 
-<!-- TODO: Vectors in space: Linear Transformations, Rank, Determinant, Basis-Vectors, Change of bases, Dot & Cross Products  -->
+<!--  Vectors in space: Linear Transformations, Rank, Determinant, Basis-Vectors, Change of bases, Dot & Cross Products  -->

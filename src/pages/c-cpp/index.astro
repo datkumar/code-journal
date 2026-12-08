@@ -25,38 +25,41 @@ const baseUrl = import.meta.env.BASE_URL;
 <BaseLayout tabTitle="C/C++">
   <h1 class="heading">C/C++</h1>
 
-  <a href="https://en.cppreference.com/cpp">
-    <strong>CPP Reference Homepage</strong>
-  </a>
-
   <h2>STL</h2>
   <ul>
-    {
-      stlCppEntries.map((entry) => (
-        <li>
-          <a href={`${baseUrl}/c-cpp/${entry.id}`}>{entry.data.title}</a>
-        </li>
-      ))
-    }
+    {stlCppEntries.map((entry) => (
+      <li>
+        <a href={`${baseUrl}/c-cpp/${entry.id}`}>{entry.data.title}</a>
+      </li>
+    ))}
   </ul>
   <h2>OOP</h2>
   <ul>
-    {
-      oopCppEntries.map((entry) => (
-        <li>
-          <a href={`${baseUrl}/c-cpp/${entry.id}`}>{entry.data.title}</a>
-        </li>
-      ))
-    }
+    {oopCppEntries.map((entry) => (
+      <li>
+        <a href={`${baseUrl}/c-cpp/${entry.id}`}>{entry.data.title}</a>
+      </li>
+    ))}
   </ul>
   <h2>Misc.</h2>
   <ul>
-    {
-      otherCppEntries.map((entry) => (
-        <li>
-          <a href={`${baseUrl}/c-cpp/${entry.id}`}>{entry.data.title}</a>
-        </li>
-      ))
-    }
+    {otherCppEntries.map((entry) => (
+      <li>
+        <a href={`${baseUrl}/c-cpp/${entry.id}`}>{entry.data.title}</a>
+      </li>
+    ))}
+  </ul>
+
+  <h2>Useful References</h2>
+  <ul>
+    <li>
+      <a href="https://en.cppreference.com/cpp">CPP Reference Homepage</a>
+    </li>
+    <li>
+      <a href="https://www.learncpp.com/">LearnCpp.com</a>
+    </li>
+    <li>
+      <a href="https://cplusplus.com/doc/tutorial/">CPlusPlus.com tutorial</a>
+    </li>
   </ul>
 </BaseLayout>

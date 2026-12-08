@@ -8,7 +8,7 @@ links: [https://leetcode.com/problems/longest-consecutive-sequence/]
 
 ## Problem Statement
 
-Given an unsorted array of integers `nums`, return the **length** of the **longest consecutive sequence** that can be formed. A consecutive sequence is a list of numbers where each element is one more than it's previous one (no duplicates)
+Given an unsorted array of integers `nums[]`, return the **length** of the **longest consecutive sequence** that can be formed. A consecutive sequence is a list of numbers where each element is one more than it's previous one (no duplicates)
 
 For example, if input array is `[4,5,9,3,10,4,7,6,1,9,5]` , the longest consecutive sequence is `[3,4,5,6,7]` and return it's length `5` as answer
 
@@ -19,7 +19,7 @@ For example, if input array is `[4,5,9,3,10,4,7,6,1,9,5]` , the longest consecut
 > Sorting would bring the **equal/consecutive elements closer** to each other
 
 <details>
-<summary><strong>Implementation Code</strong></summary>
+<summary><strong>C++ Implementation Code</strong></summary>
 
 ```cpp title="C++"
 bool equalOrOneMore (int first, int second) {

@@ -14,7 +14,7 @@ links:
 
 ## Problem Statement
 
-- Given an array of integers `nums` and an integer `target`, return **indices** of the **two** numbers such that they **add up to target**.
+- Given an array of integers `nums[]` and an integer `target`, return **indices** of the **two** numbers such that they **add up to target**.
 - You may **not use the same element twice**. If multiple solutions exist, return the answer with **smallest indices**. If no answers exist, return `-1` index pair
 
 ```txt title="Examples"

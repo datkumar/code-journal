@@ -28,3 +28,22 @@
 
 - Arrays are always passed by reference. But for other data types, we can specify whether to pass by value or by reference
 - Use `struct` for complex data instead of `pair` or `tuple` for better readability
+
+---
+
+<table cellpadding="3" border="1">
+<tbody>
+<tr>
+<td>31</td>
+<td>-41</td>
+<td>59</td>
+<td>26</td>
+<td>-53</td>
+<td>58</td>
+<td>97</td>
+<td>-93</td>
+<td>-23</td>
+<td>84</td>
+</tr>
+</tbody>
+</table>

@@ -7,7 +7,7 @@ tags: [cpp, stl, containers]
 
 - [Overview](#overview)
 - [Iterators](#iterators)
-- [Element Access](#element-access)
+- [Element access](#element-access)
 - [Size functions](#size-functions)
 - [Modifiers](#modifiers)
 - [Ways to Initialize a vector](#ways-to-initialize-a-vector)
@@ -264,7 +264,7 @@ int main () {
 Some better alternatives to `vector<bool>` are:
 
 - If the size is known at compile-time: use [`bistset<N>`](https://en.cppreference.com/cpp/utility/bitset) as [suggested by CPP Reference](https://en.cppreference.com/cpp/container/vector_bool#Notes)
-- For dynamic sizes: you can use `vector<char>` or [`boost::dynamic_bitset`](https://www.boost.org/doc/libs/latest/libs/dynamic_bitset/doc/html/dynamic_bitset/index.html)
+- For dynamic sizes: you can use `vector<char>` (`vector<uint8_t>` to be more explicit) or [`boost::dynamic_bitset`](https://www.boost.org/doc/libs/latest/libs/dynamic_bitset/doc/html/dynamic_bitset/index.html). Using `deque<bool>` is also safe but a bit slower
 
 ---
 

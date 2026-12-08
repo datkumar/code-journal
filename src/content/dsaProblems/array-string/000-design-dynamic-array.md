@@ -1,5 +1,5 @@
 ---
-title: Design a Dynamic array
+title: Design a Dynamic array (Vector)
 links: [https://neetcode.io/problems/dynamicArray]
 ds: [array]
 techniques: [design]
